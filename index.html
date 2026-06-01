@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellnessmassage Hamburg — Klassische Massage & Entspannung</title>
+<meta name="description" content="Professionelle Wellnessmassage in Hamburg. Klassische Massage, Aromaöl, Hot-Stone, Rücken- und Nackenmassage. Termin online buchen.">
+<meta name="keywords" content="Wellnessmassage Hamburg, Klassische Massage Hamburg, Rückenmassage, Nackenmassage, Entspannungsmassage, Hot Stone Massage Hamburg">
+<meta property="og:title" content="Wellnessmassage Hamburg — Klassische Massage & Entspannung">
+<meta property="og:description" content="Professionelle Wellnessmassage in entspannter Atmosphäre — mitten in Hamburg.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --bg-alt: #F2EDE4;
+    --beige: #E8DCC8;
+    --beige-dark: #C9B791;
+    --sage: #9CAF88;
+    --sage-dark: #6B8E5A;
+    --sage-darker: #4F6B43;
+    --text: #2C3530;
+    --text-soft: #5A6259;
+    --white: #FFFFFF;
+    --shadow: 0 10px 40px rgba(44, 53, 48, 0.08);
+    --shadow-soft: 0 4px 20px rgba(44, 53, 48, 0.05);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 500; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; }
+  h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.2; margin-bottom: 1rem; }
+  h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+  p { color: var(--text-soft); }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Header */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    transition: all 0.3s;
+  }
+  header.scrolled { box-shadow: var(--shadow-soft); }
+  .nav { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--sage-darker); letter-spacing: 0.05em; }
+  .logo span { color: var(--beige-dark); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .lang-switch { display: flex; gap: 0.5rem; margin-left: 1rem; }
+  .lang-switch button {
+    background: none; border: 1px solid transparent; padding: 0.3rem 0.6rem;
+    cursor: pointer; font-size: 0.85rem; color: var(--text-soft);
+    border-radius: 4px; transition: all 0.2s; font-family: inherit;
+  }
+  .lang-switch button.active { background: var(--sage-dark); color: var(--white); }
+  .lang-switch button:hover:not(.active) { background: var(--beige); }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, rgba(250,247,242,0.7) 0%, rgba(232,220,200,0.5) 100%),
+                url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1920') center/cover;
+    padding-top: 5rem;
+  }
+  .hero-content { max-width: 700px; }
+  .hero-tag { display: inline-block; padding: 0.4rem 1rem; background: rgba(156, 175, 136, 0.2); border-radius: 30px; font-size: 0.85rem; color: var(--sage-darker); margin-bottom: 1.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .hero h1 { margin-bottom: 1.5rem; color: var(--text); }
+  .hero p.lead { font-size: 1.2rem; margin-bottom: 2.5rem; max-width: 550px; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 1rem 2rem; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: all 0.3s; letter-spacing: 0.03em;
+  }
+  .btn-primary { background: var(--sage-dark); color: var(--white); }
+  .btn-primary:hover { background: var(--sage-darker); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn-secondary { background: var(--white); color: var(--sage-darker); border: 1px solid var(--beige-dark); }
+  .btn-secondary:hover { background: var(--beige); transform: translateY(-2px); }
+  .btn-whatsapp { background: #25D366; color: var(--white); }
+  .btn-whatsapp:hover { background: #1DA851; }
+
+  /* Sections */
+  section { padding: 6rem 0; }
+  .section-tag { display: inline-block; font-size: 0.8rem; color: var(--sage-dark); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+  .section-header p { margin-top: 1rem; }
+
+  /* Services */
+  .services { background: var(--bg-alt); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .service-card {
+    background: var(--white); padding: 2.5rem 2rem; border-radius: 8px;
+    text-align: center; transition: all 0.3s; box-shadow: var(--shadow-soft);
+  }
+  .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .service-icon { width: 60px; height: 60px; margin: 0 auto 1.5rem; color: var(--sage-dark); }
+  .service-card h3 { margin-bottom: 0.8rem; color: var(--text); }
+  .service-card p { font-size: 0.95rem; margin-bottom: 1.5rem; min-height: 80px; }
+  .service-meta { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.2rem; border-top: 1px solid var(--bg-alt); }
+  .service-duration { font-size: 0.85rem; color: var(--text-soft); }
+  .service-price { font-size: 1.1rem; color: var(--sage-darker); font-weight: 500; font-family: 'Cormorant Garamond', serif; }
+
+  /* About */
+  .about { background: var(--bg); }
+  .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-image {
+    aspect-ratio: 4/5; border-radius: 8px;
+    background: linear-gradient(135deg, var(--beige) 0%, var(--sage) 100%),
+                url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800') center/cover;
+    box-shadow: var(--shadow);
+  }
+  .about-text h2 { margin-bottom: 1.5rem; }
+  .about-text p { margin-bottom: 1.2rem; font-size: 1.05rem; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .about-feature { padding: 1.2rem; background: var(--bg-alt); border-radius: 6px; border-left: 3px solid var(--sage-dark); }
+  .about-feature strong { display: block; color: var(--text); margin-bottom: 0.3rem; }
+  .about-feature span { font-size: 0.9rem; color: var(--text-soft); }
+
+  /* Prices */
+  .prices { background: var(--bg-alt); }
+  .prices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+  .price-block { background: var(--white); padding: 2.5rem; border-radius: 8px; box-shadow: var(--shadow-soft); }
+  .price-block h3 { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--bg-alt); }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--bg-alt); }
+  .price-row:last-child { border: none; }
+  .price-name { font-size: 0.95rem; }
+  .price-name small { display: block; color: var(--text-soft); font-size: 0.8rem; margin-top: 0.2rem; }
+  .price-value { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--sage-darker); font-weight: 500; }
+  .price-old { text-decoration: line-through; color: var(--text-soft); font-size: 0.9rem; margin-right: 0.5rem; }
+  .package-badge { display: inline-block; background: var(--sage); color: var(--white); padding: 0.2rem 0.6rem; border-radius: 3px; font-size: 0.7rem; margin-left: 0.5rem; }
+
+  /* Booking */
+  .booking { background: var(--bg); }
+  .booking-wrap { max-width: 700px; margin: 0 auto; background: var(--white); padding: 3rem; border-radius: 8px; box-shadow: var(--shadow); }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: block; font-size: 0.85rem; color: var(--text); margin-bottom: 0.5rem; font-weight: 400; letter-spacing: 0.05em; }
+  input, select, textarea {
+    width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--beige);
+    background: var(--bg); border-radius: 4px; font-family: inherit;
+    font-size: 0.95rem; color: var(--text); transition: border 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage-dark); }
+  textarea { resize: vertical; min-height: 100px; }
+  .form-submit { width: 100%; justify-content: center; margin-top: 0.5rem; }
+
+  /* Reviews */
+  .reviews { background: var(--bg-alt); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+  .review-card { background: var(--white); padding: 2rem; border-radius: 8px; box-shadow: var(--shadow-soft); }
+  .stars { color: #E8B84F; margin-bottom: 1rem; font-size: 1.1rem; letter-spacing: 0.1em; }
+  .review-text { color: var(--text); font-style: italic; margin-bottom: 1.5rem; }
+  .review-author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--sage); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500; font-size: 0.9rem;
+  }
+  .review-meta { font-size: 0.85rem; }
+  .review-meta strong { display: block; color: var(--text); }
+  .review-meta span { color: var(--text-soft); font-size: 0.8rem; }
+
+  /* Contact */
+  .contact { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .contact-info h3 { margin-bottom: 2rem; }
+  .contact-item { display: flex; gap: 1.2rem; margin-bottom: 1.8rem; align-items: flex-start; }
+  .contact-icon { width: 24px; height: 24px; color: var(--sage-dark); flex-shrink: 0; margin-top: 0.2rem; }
+  .contact-item strong { display: block; color: var(--text); margin-bottom: 0.2rem; font-weight: 500; }
+  .contact-item a, .contact-item span { color: var(--text-soft); text-decoration: none; font-size: 0.95rem; }
+  .contact-item a:hover { color: var(--sage-dark); }
+  .map { aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: var(--beige); }
+  .map iframe { width: 100%; height: 100%; border: 0; }
+
+  /* Footer */
+  footer { background: var(--text); color: var(--bg); padding: 3rem 0 1.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+  .footer-grid h4 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--white); }
+  .footer-grid p, .footer-grid a { color: rgba(250,247,242,0.7); font-size: 0.9rem; text-decoration: none; }
+  .footer-grid a { display: block; margin-bottom: 0.5rem; }
+  .footer-grid a:hover { color: var(--sage); }
+  .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(250,247,242,0.1); color: rgba(250,247,242,0.5); font-size: 0.85rem; }
+
+  /* Sticky Button */
+  .sticky-cta {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+    box-shadow: 0 8px 25px rgba(107, 142, 90, 0.4);
+    animation: slideUp 0.5s ease-out;
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    section { padding: 4rem 0; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 2rem; gap: 1.5rem; box-shadow: var(--shadow); }
+    .nav-links.open { display: flex; }
+    .menu-toggle { display: block; }
+    .about-content, .prices-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .booking-wrap { padding: 2rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .sticky-cta { bottom: 1rem; right: 1rem; padding: 0.8rem 1.5rem; font-size: 0.85rem; }
+    .hero-cta { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* Notice for image placeholders */
+  .placeholder-note {
+    background: #FFF3CD; padding: 0.5rem 1rem; font-size: 0.75rem;
+    text-align: center; color: #856404;
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <div class="logo" data-i18n="logo">Sanus<span> Massage</span></div>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services" data-i18n="nav-services">Leistungen</a></li>
+        <li><a href="#about" data-i18n="nav-about">Über uns</a></li>
+        <li><a href="#prices" data-i18n="nav-prices">Preise</a></li>
+        <li><a href="#booking" data-i18n="nav-booking">Termin</a></li>
+        <li><a href="#contact" data-i18n="nav-contact">Kontakt</a></li>
+        <li class="lang-switch">
+          <button class="active" data-lang="de">DE</button>
+          <button data-lang="ru">RU</button>
+          <button data-lang="en">EN</button>
+        </li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-tag" data-i18n="hero-tag">Wellness · Entspannung · Hamburg</span>
+      <h1 data-i18n="hero-title">Professionelle Wellnessmassage für Wohlbefinden und Entspannung</h1>
+      <p class="lead" data-i18n="hero-lead">Klassische Massagen in entspannter Atmosphäre — mitten in Hamburg. Nehmen Sie sich Zeit für sich selbst.</p>
+      <div class="hero-cta">
+        <a href="#booking" class="btn btn-primary" data-i18n="cta-book">
+          Termin buchen
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="https://wa.me/491700000000" class="btn btn-whatsapp" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="services-tag">Leistungen</span>
+      <h2 data-i18n="services-title">Unsere Massageangebote</h2>
+      <p data-i18n="services-desc">Ausgewählte Wellness-Behandlungen zur Tiefenentspannung und für ein neues Körpergefühl.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="32" cy="32" r="28"/><path d="M20 28c4-4 8-4 12 0s8 4 12 0"/><path d="M20 40c4-4 8-4 12 0s8 4 12 0"/></svg>
+        <h3 data-i18n="service-1-title">Klassische Massage</h3>
+        <p data-i18n="service-1-desc">Klassische Ganz- oder Teilkörpermassage zur Entspannung der Muskulatur und Förderung des Wohlbefindens.</p>
+        <div class="service-meta">
+          <span class="service-duration">30 / 60 / 90 Min</span>
+          <span class="service-price">ab 45 €</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 8v48"/><path d="M16 24h32"/><path d="M16 40h32"/><circle cx="32" cy="32" r="28"/></svg>
+        <h3 data-i18n="service-2-title">Rücken- & Nackenmassage</h3>
+        <p data-i18n="service-2-desc">Gezielte Wellness-Massage für den Rücken- und Schulterbereich — ideal nach langem Sitzen.</p>
+        <div class="service-meta">
+          <span class="service-duration">30 / 45 Min</span>
+          <span class="service-price">ab 45 €</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M52 12l-6 6M18 46l-6 6"/><circle cx="32" cy="32" r="12"/></svg>
+        <h3 data-i18n="service-3-title">Sport-Wellnessmassage</h3>
+        <p data-i18n="service-3-desc">Entspannende Massage nach sportlicher Aktivität zur Lockerung der Muskulatur und für ein gutes Körpergefühl.</p>
+        <div class="service-meta">
+          <span class="service-duration">60 / 90 Min</span>
+          <span class="service-price">ab 75 €</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 8c-8 8-12 16-12 24a12 12 0 0024 0c0-8-4-16-12-24z"/><circle cx="32" cy="36" r="4"/></svg>
+        <h3 data-i18n="service-4-title">Aromaöl-Massage</h3>
+        <p data-i18n="service-4-desc">Sanfte Massage mit hochwertigen ätherischen Ölen — perfekt zur Tiefenentspannung von Körper und Geist.</p>
+        <div class="service-meta">
+          <span class="service-duration">60 / 90 Min</span>
+          <span class="service-price">ab 85 €</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="40" rx="12" ry="8"/><ellipse cx="44" cy="32" rx="14" ry="9"/><ellipse cx="28" cy="20" rx="10" ry="6"/></svg>
+        <h3 data-i18n="service-5-title">Hot-Stone-Massage</h3>
+        <p data-i18n="service-5-desc">Warme Lavasteine verbinden Wärme und Druck zu einem besonders wohltuenden Wellness-Erlebnis.</p>
+        <div class="service-meta">
+          <span class="service-duration">60 / 90 Min</span>
+          <span class="service-price">ab 90 €</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="32" cy="24" r="14"/><path d="M20 40c4 6 8 8 12 8s8-2 12-8"/><path d="M28 22c1-1 2-1 4 0M32 22c1-1 2-1 4 0"/></svg>
+        <h3 data-i18n="service-6-title">Kopf- & Gesichtsmassage</h3>
+        <p data-i18n="service-6-desc">Sanfte Wellness-Massage für Kopf, Gesicht und Dekolleté zur Entspannung und für ein frisches Hautgefühl.</p>
+        <div class="service-meta">
+          <span class="service-duration">30 / 45 Min</span>
+          <span class="service-price">ab 45 €</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-image" role="img" aria-label="Massagebehandlung"></div>
+      <div class="about-text">
+        <span class="section-tag" data-i18n="about-tag">Über uns</span>
+        <h2 data-i18n="about-title">Wellness mit professionellem Hintergrund</h2>
+        <p data-i18n="about-p1">Wir sind ein kleines, persönlich geführtes Wellness-Studio im Herzen Hamburgs. Unser Anspruch: ehrliche Qualität, ruhige Atmosphäre und individuelle Zeit für jeden Gast.</p>
+        <p data-i18n="about-p2">Unser Team bringt mehrjährige Erfahrung aus dem Bereich Bewegung und Rehabilitation mit. Diese Erfahrung fließt in jede Wellnessmassage ein — für ein präzises, achtsames und entspannendes Erlebnis.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <strong data-i18n="about-f1-t">Persönliche Atmosphäre</strong>
+            <span data-i18n="about-f1-d">Kein Großbetrieb — Sie werden persönlich betreut.</span>
+          </div>
+          <div class="about-feature">
+            <strong data-i18n="about-f2-t">Erfahrung & Sorgfalt</strong>
+            <span data-i18n="about-f2-d">Mehrjährige Praxis in Bewegungs- und Wellnessarbeit.</span>
+          </div>
+          <div class="about-feature">
+            <strong data-i18n="about-f3-t">Hochwertige Produkte</strong>
+            <span data-i18n="about-f3-d">Nur ausgewählte Öle und Materialien.</span>
+          </div>
+          <div class="about-feature">
+            <strong data-i18n="about-f4-t">Faire Preise</strong>
+            <span data-i18n="about-f4-d">Transparent, ohne versteckte Kosten.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="prices-tag">Preise</span>
+      <h2 data-i18n="prices-title">Transparente Preisübersicht</h2>
+      <p data-i18n="prices-desc">Wählen Sie aus Einzelterminen oder sparen Sie mit unseren Wellness-Paketen.</p>
+    </div>
+    <div class="prices-grid">
+      <div class="price-block">
+        <h3 data-i18n="prices-single">Einzelbehandlungen</h3>
+        <div class="price-row">
+          <div class="price-name">Klassische Massage <small>30 Min</small></div>
+          <div class="price-value">45 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Klassische Massage <small>60 Min</small></div>
+          <div class="price-value">75 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Klassische Massage <small>90 Min</small></div>
+          <div class="price-value">105 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Aromaöl-Massage <small>60 Min</small></div>
+          <div class="price-value">85 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Hot-Stone-Massage <small>60 Min</small></div>
+          <div class="price-value">90 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Rücken- & Nackenmassage <small>30 Min</small></div>
+          <div class="price-value">45 €</div>
+        </div>
+      </div>
+      <div class="price-block">
+        <h3 data-i18n="prices-packages">Wellness-Pakete <span class="package-badge" data-i18n="prices-save">Sparen</span></h3>
+        <div class="price-row">
+          <div class="price-name"><span data-i18n="pkg-5">5er-Karte</span> <small>Klassische Massage 60 Min</small></div>
+          <div class="price-value"><span class="price-old">375 €</span>340 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name"><span data-i18n="pkg-10">10er-Karte</span> <small>Klassische Massage 60 Min</small></div>
+          <div class="price-value"><span class="price-old">750 €</span>650 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name"><span data-i18n="pkg-aroma">5er-Karte Aromaöl</span> <small>60 Min</small></div>
+          <div class="price-value"><span class="price-old">425 €</span>385 €</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name"><span data-i18n="pkg-gift">Geschenkgutschein</span> <small data-i18n="pkg-gift-d">jeder Betrag möglich</small></div>
+          <div class="price-value">—</div>
+        </div>
+        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--bg-alt); font-size: 0.85rem; color: var(--text-soft);" data-i18n="prices-note">
+          Pakete sind 12 Monate gültig, übertragbar und ideal als Geschenk.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="booking-tag">Termin</span>
+      <h2 data-i18n="booking-title">Online Termin buchen</h2>
+      <p data-i18n="booking-desc">Schicken Sie uns Ihren Wunschtermin — wir bestätigen innerhalb von 24 Stunden.</p>
+    </div>
+    <div class="booking-wrap">
+      <form id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="form-name">Name</label>
+            <input type="text" name="name" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form-phone">Telefon</label>
+            <input type="tel" name="phone" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="form-email">E-Mail</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="form-service">Gewünschte Behandlung</label>
+          <select name="service" required>
+            <option value="" data-i18n="form-select">Bitte wählen…</option>
+            <option>Klassische Massage 30 Min</option>
+            <option>Klassische Massage 60 Min</option>
+            <option>Klassische Massage 90 Min</option>
+            <option>Aromaöl-Massage 60 Min</option>
+            <option>Hot-Stone-Massage 60 Min</option>
+            <option>Rücken- & Nackenmassage 30 Min</option>
+            <option>Kopf- & Gesichtsmassage 30 Min</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="form-date">Wunschdatum</label>
+            <input type="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form-time">Uhrzeit</label>
+            <input type="time" name="time" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="form-message">Nachricht (optional)</label>
+          <textarea name="message"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit" data-i18n="form-submit">Anfrage senden</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="reviews-tag">Bewertungen</span>
+      <h2 data-i18n="reviews-title">Was unsere Gäste sagen</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text" data-i18n="review-1">„Eine wahre Wohlfühloase mitten in Hamburg. Tolle Atmosphäre und sehr aufmerksame Behandlung. Komme regelmäßig wieder."</p>
+        <div class="review-author">
+          <div class="review-avatar">AM</div>
+          <div class="review-meta">
+            <strong>Anna M.</strong>
+            <span data-i18n="review-date-1">vor 2 Wochen · Google</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text" data-i18n="review-2">„Nach stressigen Wochen genau das Richtige. Sehr professionell, ruhige Umgebung. Absolute Empfehlung."</p>
+        <div class="review-author">
+          <div class="review-avatar">ML</div>
+          <div class="review-meta">
+            <strong>Markus L.</strong>
+            <span data-i18n="review-date-2">vor 1 Monat · Google</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text" data-i18n="review-3">„Freundlicher Empfang, sehr saubere Räume, hochwertige Öle. Habe selten so eine angenehme Wellnessmassage erlebt."</p>
+        <div class="review-author">
+          <div class="review-avatar">SK</div>
+          <div class="review-meta">
+            <strong>Sarah K.</strong>
+            <span data-i18n="review-date-3">vor 3 Wochen · Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="contact-tag">Kontakt</span>
+      <h2 data-i18n="contact-title">So erreichen Sie uns</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <strong data-i18n="contact-addr">Adresse</strong>
+            <span>Musterstraße 12<br>20095 Hamburg</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.71 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.71A2 2 0 0122 16.92z"/></svg>
+          <div>
+            <strong data-i18n="contact-phone">Telefon</strong>
+            <a href="tel:+491700000000">+49 170 000 0000</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>
+            <strong>E-Mail</strong>
+            <a href="mailto:info@sanus-massage.de">info@sanus-massage.de</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24z"/></svg>
+          <div>
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/491700000000" target="_blank" rel="noopener">+49 170 000 0000</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <strong data-i18n="contact-hours">Öffnungszeiten</strong>
+            <span data-i18n="contact-hours-text">Mo–Fr: 10:00 – 20:00<br>Sa: 10:00 – 18:00<br>So: geschlossen</span>
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=9.9737%2C53.5475%2C10.0237%2C53.5675&layer=mapnik" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Sanus Massage Hamburg</h4>
+        <p data-i18n="footer-desc">Wellnessmassage in entspannter Atmosphäre. Klassische Massage, Aromaöl, Hot-Stone und mehr.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer-nav">Navigation</h4>
+        <a href="#services" data-i18n="nav-services">Leistungen</a>
+        <a href="#about" data-i18n="nav-about">Über uns</a>
+        <a href="#prices" data-i18n="nav-prices">Preise</a>
+        <a href="#booking" data-i18n="nav-booking">Termin</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer-legal">Rechtliches</h4>
+        <a href="#" data-i18n="footer-impressum">Impressum</a>
+        <a href="#" data-i18n="footer-privacy">Datenschutz</a>
+        <a href="#" data-i18n="footer-agb">AGB</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Sanus Massage Hamburg · <span data-i18n="footer-rights">Alle Rechte vorbehalten</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#booking" class="btn btn-primary sticky-cta" data-i18n="sticky-cta">Jetzt buchen</a>
+
+<script>
+  // Translations
+  const translations = {
+    de: {
+      'nav-services': 'Leistungen', 'nav-about': 'Über uns', 'nav-prices': 'Preise', 'nav-booking': 'Termin', 'nav-contact': 'Kontakt',
+      'hero-tag': 'Wellness · Entspannung · Hamburg',
+      'hero-title': 'Professionelle Wellnessmassage für Wohlbefinden und Entspannung',
+      'hero-lead': 'Klassische Massagen in entspannter Atmosphäre — mitten in Hamburg. Nehmen Sie sich Zeit für sich selbst.',
+      'cta-book': 'Termin buchen',
+      'services-tag': 'Leistungen', 'services-title': 'Unsere Massageangebote',
+      'services-desc': 'Ausgewählte Wellness-Behandlungen zur Tiefenentspannung und für ein neues Körpergefühl.',
+      'service-1-title': 'Klassische Massage', 'service-1-desc': 'Klassische Ganz- oder Teilkörpermassage zur Entspannung der Muskulatur und Förderung des Wohlbefindens.',
+      'service-2-title': 'Rücken- & Nackenmassage', 'service-2-desc': 'Gezielte Wellness-Massage für den Rücken- und Schulterbereich — ideal nach langem Sitzen.',
+      'service-3-title': 'Sport-Wellnessmassage', 'service-3-desc': 'Entspannende Massage nach sportlicher Aktivität zur Lockerung der Muskulatur und für ein gutes Körpergefühl.',
+      'service-4-title': 'Aromaöl-Massage', 'service-4-desc': 'Sanfte Massage mit hochwertigen ätherischen Ölen — perfekt zur Tiefenentspannung von Körper und Geist.',
+      'service-5-title': 'Hot-Stone-Massage', 'service-5-desc': 'Warme Lavasteine verbinden Wärme und Druck zu einem besonders wohltuenden Wellness-Erlebnis.',
+      'service-6-title': 'Kopf- & Gesichtsmassage', 'service-6-desc': 'Sanfte Wellness-Massage für Kopf, Gesicht und Dekolleté zur Entspannung und für ein frisches Hautgefühl.',
+      'about-tag': 'Über uns', 'about-title': 'Wellness mit professionellem Hintergrund',
+      'about-p1': 'Wir sind ein kleines, persönlich geführtes Wellness-Studio im Herzen Hamburgs. Unser Anspruch: ehrliche Qualität, ruhige Atmosphäre und individuelle Zeit für jeden Gast.',
+      'about-p2': 'Unser Team bringt mehrjährige Erfahrung aus dem Bereich Bewegung und Rehabilitation mit. Diese Erfahrung fließt in jede Wellnessmassage ein — für ein präzises, achtsames und entspannendes Erlebnis.',
+      'about-f1-t': 'Persönliche Atmosphäre', 'about-f1-d': 'Kein Großbetrieb — Sie werden persönlich betreut.',
+      'about-f2-t': 'Erfahrung & Sorgfalt', 'about-f2-d': 'Mehrjährige Praxis in Bewegungs- und Wellnessarbeit.',
+      'about-f3-t': 'Hochwertige Produkte', 'about-f3-d': 'Nur ausgewählte Öle und Materialien.',
+      'about-f4-t': 'Faire Preise', 'about-f4-d': 'Transparent, ohne versteckte Kosten.',
+      'prices-tag': 'Preise', 'prices-title': 'Transparente Preisübersicht',
+      'prices-desc': 'Wählen Sie aus Einzelterminen oder sparen Sie mit unseren Wellness-Paketen.',
+      'prices-single': 'Einzelbehandlungen', 'prices-packages': 'Wellness-Pakete', 'prices-save': 'Sparen',
+      'pkg-5': '5er-Karte', 'pkg-10': '10er-Karte', 'pkg-aroma': '5er-Karte Aromaöl', 'pkg-gift': 'Geschenkgutschein', 'pkg-gift-d': 'jeder Betrag möglich',
+      'prices-note': 'Pakete sind 12 Monate gültig, übertragbar und ideal als Geschenk.',
+      'booking-tag': 'Termin', 'booking-title': 'Online Termin buchen',
+      'booking-desc': 'Schicken Sie uns Ihren Wunschtermin — wir bestätigen innerhalb von 24 Stunden.',
+      'form-name': 'Name', 'form-phone': 'Telefon', 'form-email': 'E-Mail',
+      'form-service': 'Gewünschte Behandlung', 'form-select': 'Bitte wählen…',
+      'form-date': 'Wunschdatum', 'form-time': 'Uhrzeit', 'form-message': 'Nachricht (optional)',
+      'form-submit': 'Anfrage senden',
+      'reviews-tag': 'Bewertungen', 'reviews-title': 'Was unsere Gäste sagen',
+      'review-1': '„Eine wahre Wohlfühloase mitten in Hamburg. Tolle Atmosphäre und sehr aufmerksame Behandlung. Komme regelmäßig wieder."',
+      'review-2': '„Nach stressigen Wochen genau das Richtige. Sehr professionell, ruhige Umgebung. Absolute Empfehlung."',
+      'review-3': '„Freundlicher Empfang, sehr saubere Räume, hochwertige Öle. Habe selten so eine angenehme Wellnessmassage erlebt."',
+      'review-date-1': 'vor 2 Wochen · Google', 'review-date-2': 'vor 1 Monat · Google', 'review-date-3': 'vor 3 Wochen · Google',
+      'contact-tag': 'Kontakt', 'contact-title': 'So erreichen Sie uns',
+      'contact-addr': 'Adresse', 'contact-phone': 'Telefon', 'contact-hours': 'Öffnungszeiten',
+      'contact-hours-text': 'Mo–Fr: 10:00 – 20:00<br>Sa: 10:00 – 18:00<br>So: geschlossen',
+      'footer-desc': 'Wellnessmassage in entspannter Atmosphäre. Klassische Massage, Aromaöl, Hot-Stone und mehr.',
+      'footer-nav': 'Navigation', 'footer-legal': 'Rechtliches',
+      'footer-impressum': 'Impressum', 'footer-privacy': 'Datenschutz', 'footer-agb': 'AGB',
+      'footer-rights': 'Alle Rechte vorbehalten', 'sticky-cta': 'Jetzt buchen'
+    },
+    ru: {
+      'nav-services': 'Услуги', 'nav-about': 'О нас', 'nav-prices': 'Цены', 'nav-booking': 'Запись', 'nav-contact': 'Контакты',
+      'hero-tag': 'Wellness · Расслабление · Гамбург',
+      'hero-title': 'Профессиональный wellness-массаж для расслабления и хорошего самочувствия',
+      'hero-lead': 'Классический массаж в спокойной атмосфере — в самом центре Гамбурга. Подарите себе время для себя.',
+      'cta-book': 'Записаться',
+      'services-tag': 'Услуги', 'services-title': 'Наши массажи',
+      'services-desc': 'Отобранные wellness-процедуры для глубокого расслабления и нового ощущения тела.',
+      'service-1-title': 'Классический массаж', 'service-1-desc': 'Классический массаж всего тела или отдельных зон для расслабления мышц и хорошего самочувствия.',
+      'service-2-title': 'Массаж спины и шеи', 'service-2-desc': 'Целевой wellness-массаж спины и плеч — идеально после долгой сидячей работы.',
+      'service-3-title': 'Спортивный wellness-массаж', 'service-3-desc': 'Расслабляющий массаж после физической нагрузки для восстановления мышц и хорошего самочувствия.',
+      'service-4-title': 'Аромамасляный массаж', 'service-4-desc': 'Мягкий массаж с качественными эфирными маслами — для глубокого расслабления тела и ума.',
+      'service-5-title': 'Hot-Stone массаж', 'service-5-desc': 'Тёплые лавовые камни сочетают тепло и давление — особенно приятное wellness-ощущение.',
+      'service-6-title': 'Массаж головы и лица', 'service-6-desc': 'Мягкий wellness-массаж головы, лица и декольте для расслабления и свежести кожи.',
+      'about-tag': 'О нас', 'about-title': 'Wellness с профессиональным опытом',
+      'about-p1': 'Мы — небольшая wellness-студия в самом центре Гамбурга, с личным подходом к каждому гостю. Наши принципы: честное качество, спокойная атмосфера и индивидуальное время для каждого.',
+      'about-p2': 'Наша команда имеет многолетний опыт в области движения и реабилитации. Этот опыт мы переносим в каждый wellness-массаж — для точного, внимательного и расслабляющего ощущения.',
+      'about-f1-t': 'Личная атмосфера', 'about-f1-d': 'Не конвейер — мы уделяем внимание каждому.',
+      'about-f2-t': 'Опыт и аккуратность', 'about-f2-d': 'Многолетняя практика в работе с телом.',
+      'about-f3-t': 'Качественные продукты', 'about-f3-d': 'Только отобранные масла и материалы.',
+      'about-f4-t': 'Честные цены', 'about-f4-d': 'Прозрачно, без скрытых платежей.',
+      'prices-tag': 'Цены', 'prices-title': 'Прозрачный прайс',
+      'prices-desc': 'Выберите единичный сеанс или сэкономьте с wellness-пакетами.',
+      'prices-single': 'Единичные сеансы', 'prices-packages': 'Wellness-пакеты', 'prices-save': 'Скидка',
+      'pkg-5': 'Абонемент на 5', 'pkg-10': 'Абонемент на 10', 'pkg-aroma': 'Абонемент 5 × Аромамасло', 'pkg-gift': 'Подарочный сертификат', 'pkg-gift-d': 'на любую сумму',
+      'prices-note': 'Абонементы действительны 12 месяцев, передаваемы и подходят как подарок.',
+      'booking-tag': 'Запись', 'booking-title': 'Онлайн-запись',
+      'booking-desc': 'Отправьте желаемое время — подтвердим в течение 24 часов.',
+      'form-name': 'Имя', 'form-phone': 'Телефон', 'form-email': 'E-Mail',
+      'form-service': 'Желаемая процедура', 'form-select': 'Выберите…',
+      'form-date': 'Желаемая дата', 'form-time': 'Время', 'form-message': 'Сообщение (по желанию)',
+      'form-submit': 'Отправить запрос',
+      'reviews-tag': 'Отзывы', 'reviews-title': 'Что говорят наши гости',
+      'review-1': '«Настоящий оазис расслабления в центре Гамбурга. Прекрасная атмосфера и очень внимательное отношение. Прихожу регулярно.»',
+      'review-2': '«После тяжёлых недель — именно то, что нужно. Очень профессионально, спокойная обстановка. Однозначно рекомендую.»',
+      'review-3': '«Дружелюбный приём, очень чистые комнаты, качественные масла. Редко встречала такой приятный wellness-массаж.»',
+      'review-date-1': '2 недели назад · Google', 'review-date-2': '1 месяц назад · Google', 'review-date-3': '3 недели назад · Google',
+      'contact-tag': 'Контакты', 'contact-title': 'Как с нами связаться',
+      'contact-addr': 'Адрес', 'contact-phone': 'Телефон', 'contact-hours': 'Часы работы',
+      'contact-hours-text': 'Пн–Пт: 10:00 – 20:00<br>Сб: 10:00 – 18:00<br>Вс: выходной',
+      'footer-desc': 'Wellness-массаж в спокойной атмосфере. Классический, аромамасляный, hot-stone и другие.',
+      'footer-nav': 'Навигация', 'footer-legal': 'Юридическое',
+      'footer-impressum': 'Выходные данные', 'footer-privacy': 'Конфиденциальность', 'footer-agb': 'Условия',
+      'footer-rights': 'Все права защищены', 'sticky-cta': 'Записаться'
+    },
+    en: {
+      'nav-services': 'Services', 'nav-about': 'About', 'nav-prices': 'Prices', 'nav-booking': 'Book', 'nav-contact': 'Contact',
+      'hero-tag': 'Wellness · Relaxation · Hamburg',
+      'hero-title': 'Professional Wellness Massage for Well-being and Relaxation',
+      'hero-lead': 'Classical massage in a calm atmosphere — in the heart of Hamburg. Take time for yourself.',
+      'cta-book': 'Book Appointment',
+      'services-tag': 'Services', 'services-title': 'Our Massage Treatments',
+      'services-desc': 'Selected wellness treatments for deep relaxation and a renewed body feeling.',
+      'service-1-title': 'Classical Massage', 'service-1-desc': 'Classical full or partial body massage to relax muscles and promote well-being.',
+      'service-2-title': 'Back & Neck Massage', 'service-2-desc': 'Targeted wellness massage for back and shoulders — ideal after long hours of sitting.',
+      'service-3-title': 'Sport Wellness Massage', 'service-3-desc': 'Relaxing massage after sporting activity to loosen muscles and feel great.',
+      'service-4-title': 'Aroma Oil Massage', 'service-4-desc': 'Gentle massage with high-quality essential oils — perfect for deep body and mind relaxation.',
+      'service-5-title': 'Hot Stone Massage', 'service-5-desc': 'Warm lava stones combine warmth and pressure for an especially pleasing wellness experience.',
+      'service-6-title': 'Head & Face Massage', 'service-6-desc': 'Gentle wellness massage for head, face and décolleté — for relaxation and fresh skin.',
+      'about-tag': 'About Us', 'about-title': 'Wellness with Professional Background',
+      'about-p1': 'We are a small, personally run wellness studio in the heart of Hamburg. Our promise: honest quality, quiet atmosphere and individual time for every guest.',
+      'about-p2': 'Our team brings years of experience in movement and rehabilitation. This experience flows into every wellness massage — for a precise, attentive and relaxing experience.',
+      'about-f1-t': 'Personal Atmosphere', 'about-f1-d': 'No big chain — you are personally cared for.',
+      'about-f2-t': 'Experience & Care', 'about-f2-d': 'Years of practice in movement and wellness.',
+      'about-f3-t': 'High-quality Products', 'about-f3-d': 'Only selected oils and materials.',
+      'about-f4-t': 'Fair Pricing', 'about-f4-d': 'Transparent, no hidden costs.',
+      'prices-tag': 'Prices', 'prices-title': 'Transparent Price Overview',
+      'prices-desc': 'Choose single appointments or save with our wellness packages.',
+      'prices-single': 'Single Treatments', 'prices-packages': 'Wellness Packages', 'prices-save': 'Save',
+      'pkg-5': '5-pass', 'pkg-10': '10-pass', 'pkg-aroma': '5-pass Aroma Oil', 'pkg-gift': 'Gift Voucher', 'pkg-gift-d': 'any amount possible',
+      'prices-note': 'Packages valid 12 months, transferable, ideal as a gift.',
+      'booking-tag': 'Booking', 'booking-title': 'Book Online',
+      'booking-desc': 'Send us your preferred time — we confirm within 24 hours.',
+      'form-name': 'Name', 'form-phone': 'Phone', 'form-email': 'Email',
+      'form-service': 'Desired Treatment', 'form-select': 'Please choose…',
+      'form-date': 'Preferred Date', 'form-time': 'Time', 'form-message': 'Message (optional)',
+      'form-submit': 'Send Request',
+      'reviews-tag': 'Reviews', 'reviews-title': 'What Our Guests Say',
+      'review-1': '"A true oasis of well-being in the heart of Hamburg. Great atmosphere and very attentive treatment. I keep coming back."',
+      'review-2': '"After stressful weeks, exactly what I needed. Very professional, quiet environment. Absolute recommendation."',
+      'review-3': '"Friendly welcome, very clean rooms, high-quality oils. Rarely experienced such a pleasant wellness massage."',
+      'review-date-1': '2 weeks ago · Google', 'review-date-2': '1 month ago · Google', 'review-date-3': '3 weeks ago · Google',
+      'contact-tag': 'Contact', 'contact-title': 'How to Reach Us',
+      'contact-addr': 'Address', 'contact-phone': 'Phone', 'contact-hours': 'Opening Hours',
+      'contact-hours-text': 'Mon–Fri: 10:00 – 20:00<br>Sat: 10:00 – 18:00<br>Sun: closed',
+      'footer-desc': 'Wellness massage in a calm atmosphere. Classical, aroma oil, hot stone and more.',
+      'footer-nav': 'Navigation', 'footer-legal': 'Legal',
+      'footer-impressum': 'Imprint', 'footer-privacy': 'Privacy', 'footer-agb': 'Terms',
+      'footer-rights': 'All rights reserved', 'sticky-cta': 'Book Now'
+    }
+  };
+
+  function switchLang(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-switch button').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    localStorage.setItem('lang', lang);
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.addEventListener('click', () => switchLang(btn.dataset.lang));
+  });
+
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Booking form
+  function handleBooking(e) {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const msg = `Termin-Anfrage:%0AName: ${data.get('name')}%0ATel: ${data.get('phone')}%0AEmail: ${data.get('email')}%0ABehandlung: ${data.get('service')}%0ADatum: ${data.get('date')} ${data.get('time')}%0ANachricht: ${data.get('message') || '-'}`;
+    window.location.href = `https://wa.me/491700000000?text=${msg}`;
+  }
+
+  // Load saved language
+  const savedLang = localStorage.getItem('lang');
+  if (savedLang && translations[savedLang]) switchLang(savedLang);
+</script>
+
+</body>
+</html>
